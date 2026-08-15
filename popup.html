@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Formula Cipher</title>
+<link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Formula Cipher</h1>
+    <p class="subtitle">Transform text with your own formula</p>
+  </header>
+
+  <main>
+    <section class="field">
+      <div class="field-label-row">
+        <label for="sequence">Character sequence <span class="hint">(this is <code>x</code>'s pool)</span></label>
+        <button type="button" id="resetSequence" class="link-btn">Reset to default</button>
+      </div>
+      <textarea id="sequence" rows="3" spellcheck="false"></textarea>
+      <div class="row-info">
+        <span id="sequenceLength">0</span> characters &middot; each must be unique
+      </div>
+    </section>
+
+    <section class="field">
+      <div class="field-label-row">
+        <label for="formula">Formula</label>
+        <span class="label-actions">
+          <button type="button" id="manualToggle" class="link-btn">Type manually</button>
+          <button type="button" id="padToggle" class="link-btn">Hide keys</button>
+        </span>
+      </div>
+      <input type="text" id="formula" spellcheck="false" readonly
+             placeholder="Tap the keys below to build a formula" />
+      <div class="formula-status" id="formulaStatus"></div>
+
+      <div class="pad">
+        <div class="pad-group">
+          <span class="pad-label">Values</span>
+          <div class="pad-keys" id="padValues"></div>
+        </div>
+        <div class="pad-group">
+          <span class="pad-label">Operators</span>
+          <div class="pad-keys" id="padOps"></div>
+        </div>
+        <div class="pad-group">
+          <span class="pad-label">Functions</span>
+          <div class="pad-keys" id="padFns"></div>
+        </div>
+        <div class="pad-keys pad-controls" id="padControls"></div>
+      </div>
+
+      <div class="pad-group">
+        <span class="pad-label">Start from a preset</span>
+        <div class="presets" id="presets"></div>
+      </div>
+    </section>
+
+    <section class="field">
+      <label for="inputText">Text</label>
+      <textarea id="inputText" rows="4" placeholder="Type or paste text here..."></textarea>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="encryptBtn" class="primary">Encrypt ↓</button>
+      <button type="button" id="decryptBtn" class="primary">Decrypt ↑</button>
+      <button type="button" id="swapBtn" class="secondary" title="Swap output into input">⇅ Swap</button>
+    </section>
+
+    <section class="field">
+      <label for="outputText">Result</label>
+      <textarea id="outputText" rows="4" readonly placeholder="Result will appear here..."></textarea>
+      <div class="row-info">
+        <button type="button" id="copyBtn" class="link-btn">Copy result</button>
+        <span id="copiedMsg" class="copied-msg"></span>
+      </div>
+    </section>
+
+    <div id="warnBox" class="warn-box" hidden></div>
+    <div id="errorBox" class="error-box" hidden></div>
+  </main>
+
+  <footer>
+    <p>Characters not found in your sequence (spaces, unlisted symbols, etc.) pass through unchanged. Decryption uses a search over your formula, so pick formulas where each (x, y) result stays unique for reliable round-trips.</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

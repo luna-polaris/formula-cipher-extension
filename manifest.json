@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Formula Cipher",
+  "version": "1.0.0",
+  "description": "Encrypt and decrypt text using your own custom formula over a character sequence.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Formula Cipher"
+  },
+  "permissions": ["storage"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

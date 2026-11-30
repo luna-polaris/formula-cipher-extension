@@ -8,81 +8,113 @@
 <body>
   <header>
     <h1>Formula Cipher</h1>
-    <p class="subtitle">Transform text with your own formula</p>
+    <p class="subtitle">Encrypt and decrypt text with your own key</p>
   </header>
 
   <main>
     <section class="field">
-      <div class="field-label-row">
-        <label for="sequence">Character sequence <span class="hint">(this is <code>x</code>'s pool)</span></label>
-        <button type="button" id="resetSequence" class="link-btn">Reset to default</button>
-      </div>
-      <textarea id="sequence" rows="3" spellcheck="false"></textarea>
-      <div class="row-info">
-        <span id="sequenceLength">0</span> characters &middot; each must be unique
-      </div>
-    </section>
-
-    <section class="field">
-      <div class="field-label-row">
-        <label for="formula">Formula</label>
-        <span class="label-actions">
-          <button type="button" id="manualToggle" class="link-btn">Type manually</button>
-          <button type="button" id="padToggle" class="link-btn">Hide keys</button>
-        </span>
-      </div>
-      <input type="text" id="formula" spellcheck="false" readonly
-             placeholder="Tap the keys below to build a formula" />
-      <div class="formula-status" id="formulaStatus"></div>
-
-      <div class="pad">
-        <div class="pad-group">
-          <span class="pad-label">Values</span>
-          <div class="pad-keys" id="padValues"></div>
-        </div>
-        <div class="pad-group">
-          <span class="pad-label">Operators</span>
-          <div class="pad-keys" id="padOps"></div>
-        </div>
-        <div class="pad-group">
-          <span class="pad-label">Functions</span>
-          <div class="pad-keys" id="padFns"></div>
-        </div>
-        <div class="pad-keys pad-controls" id="padControls"></div>
-      </div>
-
-      <div class="pad-group">
-        <span class="pad-label">Start from a preset</span>
-        <div class="presets" id="presets"></div>
-      </div>
-    </section>
-
-    <section class="field">
       <label for="inputText">Text</label>
-      <textarea id="inputText" rows="4" placeholder="Type or paste text here..."></textarea>
+      <textarea id="inputText" rows="4" placeholder="Type a message to encrypt, or paste one to decrypt"></textarea>
     </section>
 
     <section class="actions">
-      <button type="button" id="encryptBtn" class="primary">Encrypt ↓</button>
-      <button type="button" id="decryptBtn" class="primary">Decrypt ↑</button>
-      <button type="button" id="swapBtn" class="secondary" title="Swap output into input">⇅ Swap</button>
+      <button type="button" id="encryptBtn" class="primary" title="Encrypt (Ctrl+Enter)">Encrypt</button>
+      <button type="button" id="decryptBtn" class="primary alt" title="Decrypt (Ctrl+Shift+Enter)">Decrypt</button>
     </section>
+
+    <div id="messageBox" class="message" role="alert" hidden></div>
 
     <section class="field">
       <label for="outputText">Result</label>
-      <textarea id="outputText" rows="4" readonly placeholder="Result will appear here..."></textarea>
+      <textarea id="outputText" rows="4" readonly placeholder="The result appears here"></textarea>
       <div class="row-info">
-        <button type="button" id="copyBtn" class="link-btn">Copy result</button>
-        <span id="copiedMsg" class="copied-msg"></span>
+        <button type="button" id="copyBtn" class="link-btn">Copy</button>
+        <button type="button" id="useResultBtn" class="link-btn" title="Move the result into the Text box">Use as input</button>
+        <span id="copiedMsg" class="copied-msg" aria-live="polite"></span>
       </div>
     </section>
 
-    <div id="warnBox" class="warn-box" hidden></div>
-    <div id="errorBox" class="error-box" hidden></div>
+    <details id="keySection" class="key-section">
+      <summary>
+        <span class="key-title">Your key</span>
+        <span id="keySummary" class="key-summary"></span>
+      </summary>
+
+      <div class="key-body">
+        <div class="field">
+          <span class="field-label" id="methodLabel">Method</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="methodLabel">
+            <input type="radio" name="method" id="methodSecure" value="secure" class="seg-input" checked />
+            <label for="methodSecure" class="seg">Secure</label>
+            <input type="radio" name="method" id="methodClassic" value="classic" class="seg-input" />
+            <label for="methodClassic" class="seg">Classic</label>
+          </div>
+          <p id="methodHint" class="hint-line"></p>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="formula">Formula</label>
+            <button type="button" id="padToggle" class="link-btn" aria-controls="pad" aria-expanded="false">Show keypad</button>
+          </div>
+          <input type="text" id="formula" spellcheck="false" autocomplete="off"
+                 placeholder="e.g. x + y * 3" aria-describedby="formulaStatus" />
+          <div class="formula-status" id="formulaStatus" aria-live="polite"></div>
+
+          <div class="pad" id="pad" hidden>
+            <div class="pad-group">
+              <span class="pad-label">Values</span>
+              <div class="pad-keys" id="padValues"></div>
+            </div>
+            <div class="pad-group">
+              <span class="pad-label">Operators</span>
+              <div class="pad-keys" id="padOps"></div>
+            </div>
+            <div class="pad-group">
+              <span class="pad-label">Functions</span>
+              <div class="pad-keys" id="padFns"></div>
+            </div>
+            <div class="pad-keys pad-controls" id="padControls"></div>
+          </div>
+
+          <div class="pad-group presets-group">
+            <span class="pad-label">Presets</span>
+            <div class="presets" id="presets"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-label-row">
+            <label for="sequence">Character sequence</label>
+            <span class="label-actions">
+              <button type="button" id="shuffleSequence" class="link-btn"
+                      title="Randomly reorder the characters. A shuffled sequence makes a strong key">Shuffle</button>
+              <button type="button" id="resetSequence" class="link-btn"
+                      title="Go back to a–z, A–Z, 0–9 and punctuation in order">Reset</button>
+            </span>
+          </div>
+          <textarea id="sequence" rows="3" spellcheck="false"></textarea>
+          <div class="row-info"><span id="sequenceInfo"></span></div>
+        </div>
+
+        <div id="strength" class="strength"></div>
+
+        <div class="key-share">
+          <button type="button" id="copyKeyBtn" class="link-btn">Copy key code</button>
+          <button type="button" id="importToggle" class="link-btn" aria-controls="importRow" aria-expanded="false">Import key code</button>
+        </div>
+        <div id="importRow" class="import-row" hidden>
+          <input type="text" id="importInput" spellcheck="false" autocomplete="off"
+                 placeholder="Paste a key code (starts with FCK1.)" aria-label="Key code" />
+          <button type="button" id="importBtn" class="secondary">Load</button>
+        </div>
+        <div id="keyNote" class="key-note" aria-live="polite"></div>
+      </div>
+    </details>
   </main>
 
   <footer>
-    <p>Characters not found in your sequence (spaces, unlisted symbols, etc.) pass through unchanged. Decryption uses a search over your formula, so pick formulas where each (x, y) result stays unique for reliable round-trips.</p>
+    <p>Both people need the same key: method, formula and character sequence. <strong>Copy key code</strong> shares all three in one piece. Send it privately.</p>
   </footer>
 
   <script src="popup.js"></script>

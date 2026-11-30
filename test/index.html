@@ -8,66 +8,12 @@
 <link rel="stylesheet" href="../popup.css" />
 </head>
 <body>
-  <header>
-    <h1>Formula Cipher</h1>
-    <p class="subtitle">Transform text with your own formula</p>
-  </header>
+  <!-- load-popup.js copies the real popup.html markup in here. -->
+  <div id="app"></div>
 
-  <main>
-    <section class="field">
-      <div class="field-label-row">
-        <label for="sequence">Character sequence</label>
-        <button type="button" id="resetSequence" class="link-btn">Reset to default</button>
-      </div>
-      <textarea id="sequence" rows="2" spellcheck="false"></textarea>
-      <div class="row-info"><span id="sequenceLength">0</span> characters</div>
-    </section>
-
-    <section class="field">
-      <div class="field-label-row">
-        <label for="formula">Formula</label>
-        <button type="button" id="manualToggle" class="link-btn">Type manually</button>
-        <button type="button" id="padToggle" class="link-btn">Hide keys</button>
-      </div>
-      <input type="text" id="formula" spellcheck="false" readonly />
-      <div class="formula-status" id="formulaStatus"></div>
-      <div class="pad">
-        <div class="pad-group"><span class="pad-label">Values</span><div class="pad-keys" id="padValues"></div></div>
-        <div class="pad-group"><span class="pad-label">Operators</span><div class="pad-keys" id="padOps"></div></div>
-        <div class="pad-group"><span class="pad-label">Functions</span><div class="pad-keys" id="padFns"></div></div>
-        <div class="pad-keys pad-controls" id="padControls"></div>
-      </div>
-      <div class="presets" id="presets"></div>
-    </section>
-
-    <section class="field">
-      <label for="inputText">Text</label>
-      <textarea id="inputText" rows="4"></textarea>
-    </section>
-
-    <section class="actions">
-      <button type="button" id="encryptBtn" class="primary">Encrypt</button>
-      <button type="button" id="decryptBtn" class="primary">Decrypt</button>
-      <button type="button" id="swapBtn" class="secondary">Swap</button>
-    </section>
-
-    <section class="field">
-      <label for="outputText">Result</label>
-      <textarea id="outputText" rows="4" readonly></textarea>
-      <div class="row-info">
-        <button type="button" id="copyBtn" class="link-btn">Copy result</button>
-        <span id="copiedMsg" class="copied-msg"></span>
-      </div>
-    </section>
-
-    <div id="warnBox" class="warn-box" hidden></div>
-    <div id="errorBox" class="error-box" hidden></div>
-  </main>
-
-  <pre id="results" style="white-space:pre-wrap;padding:16px;font-size:11px"></pre>
+  <pre id="results" style="white-space:pre-wrap;padding:16px;font-size:11px">Running…</pre>
 
   <script src="chrome-stub.js"></script>
-  <script src="../popup.js"></script>
-  <script src="tests.js"></script>
+  <script src="load-popup.js"></script>
 </body>
 </html>
